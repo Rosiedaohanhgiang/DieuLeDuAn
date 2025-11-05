@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điều Lệ Dự Án (Project Charter) - HOAN TT</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ionicons CDN (cho các biểu tượng) -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #f7fafc; /* light gray */
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5C6BC0;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1a237e;
+        }
+        
+        /* Lớp active cho tab */
+        .tab-btn.active {
+            border-bottom-color: #FF9800; /* Orange */
+            color: #FF9800;
+            font-weight: 600;
+            background-color: rgba(255, 152, 0, 0.05);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tùy chỉnh table */
+        th {
+            background-color: #1a237e;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Stat Card cho KPI */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #009688;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-[#1a237e] text-white p-6 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto">
+            <h1 class="text-3xl font-bold tracking-wider uppercase">
+                ĐIỀU LỆ DỰ ÁN (PROJECT CHARTER)
+            </h1>
+            <p class="text-lg text-[#FF9800] font-light tracking-wide mt-1">
+                Lộ Trình Chuyển Đổi Tăng Tốc cho HOAN TT (Ngày lập: 05/11/2025)
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8 flex-grow">
+
+        <!-- Thanh Tabs điều hướng -->
+        <div class="flex flex-wrap justify-center border-b border-gray-300 mb-8 shadow-sm rounded-lg bg-white overflow-hidden">
+            <button class="tab-btn active text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="1">Lý Do Kinh Doanh</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="2">Tầm Nhìn & Mục Tiêu</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="3">Phạm Vi & Bàn Giao</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="4">Bên Liên Quan</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="5">Ràng Buộc & Giả Định</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="6">Mốc Tiến Độ</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="7">Rủi Ro</button>
+            <button class="tab-btn text-base md:text-lg font-medium py-4 px-3 md:px-5 text-gray-600 border-b-4 border-transparent hover:text-[#FF9800] hover:bg-gray-50 transition-all flex-grow md:flex-grow-0" data-tab="8">Phê Duyệt</button>
+        </div>
+        
+        <!-- Nội dung Tabs -->
+        <div id="tab-content-container">
+            
+            <!-- Tab 1: Lý Do Kinh Doanh (Business Case) -->
+            <div id="tab-1" class="tab-content active">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        1. Lý Do Kinh Doanh (Business Case)
+                    </h2>
+                    <div class="bg-indigo-50 border-l-4 border-[#5C6BC0] p-6 rounded-r-lg mb-8">
+                        <h3 class="text-2xl font-bold text-[#1a237e] mb-2">Tình trạng: "Thế Kẹt: Đại Dương Đỏ, Thông Điệp Xanh"</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Mặc dù HOAN TT có định vị thương hiệu cao cấp ("Thông điệp Xanh"), hiệu quả vận hành nội bộ đang bị kìm hãm bởi các vấn đề của "Đại dương Đỏ". Tồn tại một <strong class="text-[#1a237e]">"Brand-Operation Gap"</strong> (Khoảng cách giữa Thương hiệu và Vận hành) nghiêm trọng.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Vấn đề -->
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="flex items-center text-xl font-bold text-red-600 mb-3">
+                                <ion-icon name="alert-circle-outline" class="mr-3 text-3xl"></ion-icon>
+                                VẤN ĐỀ CỐT LÕI
+                            </h4>
+                            <ul class="list-disc list-inside text-base text-gray-700 space-y-2">
+                                <li><strong>Vận hành & Con người:</strong> Xung đột, đổ lỗi (Sales & MKT), văn hóa thiếu gắn kết, thông tin tắc nghẽn.<br><span class="text-sm italic text-gray-500 ml-4">VD: MKT chạy ra lead "rác", Sales không thèm gọi, cuối tháng cả hai phòng đều không đạt KPI.</span></li>
+                                <li><strong>Định hướng:</strong> Thiếu mục tiêu rõ ràng, đánh giá hiệu suất cảm tính.<br><span class="text-sm italic text-gray-500 ml-4">VD: Sếp đánh giá nhân viên A "có cố gắng" mà không dựa trên số liệu cụ thể.</span></li>
+                                <li><strong>Nền tảng:</strong> Toàn bộ nền tảng và công cụ HR bị "trống", lãnh đạo mệt mỏi vì xử lý sự vụ.<br><span class="text-sm italic text-gray-500 ml-4">VD: CEO phải trực tiếp xử lý 1 trường hợp nhân viên nghỉ việc vì mâu thuẫn cá nhân.</span></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Hậu quả -->
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="flex items-center text-xl font-bold text-[#FF9800] mb-3">
+                                <ion-icon name="trending-down-outline" class="mr-3 text-3xl"></ion-icon>
+                                HẬU QUẢ HIỆN TẠI
+                            </h4>
+                            <ul class="list-disc list-inside text-base text-gray-700 space-y-2">
+                                <li>Tỷ lệ nghỉ việc cao (ước tính <strong>25%/năm</strong>).<br><span class="text-sm italic text-gray-500 ml-4">VD: Phòng Sales mất 2 nhân viên cứng trong 1 quý.</span></li>
+                                <li>Lãng phí chi phí, mất cơ hội kinh doanh.<br><span class="text-sm italic text-gray-500 ml-4">VD: Lead về nhưng 3 ngày sau Sales mới gọi, khách hàng đã chọn đối thủ.</span></li>
+                                <li>Không thể mở rộng quy mô.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 2: Tầm Nhìn & Mục Tiêu (Vision & Objectives) -->
+            <div id="tab-2" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        2. Tầm Nhìn & Mục Tiêu (Vision & Objectives)
+                    </h2>
+                    
+                    <!-- Tầm nhìn -->
+                    <div class="text-center bg-gradient-to-r from-[#1a237e] to-[#5C6BC0] text-white p-8 rounded-lg shadow-lg mb-8">
+                        <h3 class="text-xl font-medium uppercase tracking-widest mb-2">Tầm nhìn Dự án</h3>
+                        <p class="text-3xl font-bold leading-snug">"Kiến tạo tương lai cho HOAN TT, xây dựng một tổ chức vững mạnh, hiệu suất cao và là nơi làm việc đáng mơ ước."</p>
+                    </div>
+                    
+                    <!-- Mục tiêu (3 Giai đoạn) -->
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Mục tiêu chính (Dự án 12 tháng)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                            <h4 class="text-xl font-bold text-[#1a237e]">GĐ 1: Sprint Nền tảng (Tháng 1-4)</h4>
+                            <p class="text-base text-gray-700 mt-2">Chẩn đoán và xây dựng đồng bộ "Hệ Điều Hành Doanh Nghiệp v1.0" giải quyết các vấn đề cốt lõi.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                            <h4 class="text-xl font-bold text-[#009688]">GĐ 2: Vận hành & Tối ưu (Tháng 5-9)</h4>
+                            <p class="text-base text-gray-700 mt-2">Đưa "HĐH v1.0" vào thực tế, tinh chỉnh và xây dựng các cấu phần nâng cao (Lương 3P, Lộ trình).</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                            <h4 class="text-xl font-bold text-[#FF9800]">GĐ 3: Đo lường & Bền vững (Tháng 10-12)</h4>
+                            <p class="text-base text-gray-700 mt-2">Đánh giá tác động, chứng minh ROI chuyển đổi và xây dựng kế hoạch nhân sự cho năm tiếp theo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPIs -->
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Chỉ số Đo lường Thành công (KPIs)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="stat-card p-5 rounded-lg flex items-center space-x-4">
+                            <ion-icon name="happy-outline" class="text-4xl text-[#009688]"></ion-icon>
+                            <div>
+                                <div class="text-2xl font-bold text-gray-800">Tăng eNPS từ 10 lên 50 điểm</div>
+                                <div class="text-base text-gray-600">Đo lường điểm gắn kết<br><span class="text-sm italic text-gray-500">Từ "phàn nàn" lên "tự hào" giới thiệu bạn bè vào làm.</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-5 rounded-lg flex items-center space-x-4">
+                            <ion-icon name="shield-checkmark-outline" class="text-4xl text-[#009688]"></ion-icon>
+                            <div>
+                                <div class="text-2xl font-bold text-gray-800">Tăng Retention Rate từ 75% lên 85%</div>
+                                <div class="text-base text-gray-600">Tỷ lệ giữ chân nhân tài<br><span class="text-sm italic text-gray-500">Giữ chân được các "chiến binh" Sales thay vì mất người liên tục.</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-5 rounded-lg flex items-center space-x-4">
+                            <ion-icon name="time-outline" class="text-4xl text-[#009688]"></ion-icon>
+                            <div>
+                                <div class="text-2xl font-bold text-gray-800">Giảm Tuyển dụng từ 60 xuống 40 ngày</div>
+                                <div class="text-base text-gray-600">Thời gian tuyển dụng trung bình<br><span class="text-sm italic text-gray-500">Thay vì 2 tháng tìm không ra người, giờ chỉ cần ~1.5 tháng.</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-5 rounded-lg flex items-center space-x-4">
+                            <ion-icon name="analytics-outline" class="text-4xl text-[#009688]"></ion-icon>
+                            <div>
+                                <div class="text-2xl font-bold text-gray-800">Tăng Hoàn thành Mục tiêu từ 50% lên 85%</div>
+                                <div class="text-base text-gray-600">Tỷ lệ hoàn thành OKRs/KPIs<br><span class="text-sm italic text-gray-500">Hầu hết các phòng ban hoàn thành cam kết thay vì "trật" mục tiêu.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 3: Phạm Vi & Bàn Giao (Scope & Deliverables) -->
+            <div id="tab-3" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        3. Phạm Vi Dự Án & Sản Phẩm Bàn Giao (Scope & Deliverables)
+                    </h2>
+                    
+                    <!-- Bàn giao chính -->
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Sản phẩm bàn giao chính (Deliverables)</h3>
+                    <div class="overflow-x-auto rounded-lg shadow-md border border-gray-200 mb-8">
+                        <table class="min-w-full divide-y divide-gray-200 text-base">
+                            <thead>
+                                <tr>
+                                    <th>Giai đoạn</th>
+                                    <th>Sản phẩm bàn giao chính</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-gray-700">
+                                <tr>
+                                    <td class="font-semibold align-top">GĐ 1: Sprint Nền tảng</td>
+                                    <td class="whitespace-normal">1. Báo cáo Chẩn đoán Sức khỏe Tổ chức<br>2. Tuyên bố Tầm nhìn, Sứ mệnh, Giá trị cốt lõi<br>3. Sổ tay Văn hóa v1.0<br>4. Sơ đồ Tổ chức v1.0 & MTCV cấp phòng ban<br>5. Ma trận Phân quyền RACI (cho 5 quy trình lõi) - <span class="text-sm italic text-gray-500">VD: Giúp quy trình duyệt chi từ 3 ngày xuống 1 ngày.</span><br>6. Hệ thống Quản trị Thành tích (PMS) v1.0 - <span class="text-sm italic text-gray-500">VD: Đảm bảo nhân viên biết rõ sếp kỳ vọng gì, đánh giá công bằng.</span><br>7. Từ điển Năng lực v1.0 (Lõi & Lãnh đạo)<br>8. Hệ thống Tuyển dụng v1.0 & EVP - <span class="text-sm italic text-gray-500">VD: Giúp ứng viên hiểu "Tại sao tôi nên làm ở Hoan TT?"</span><br>9. Bộ câu hỏi phỏng vấn BEI</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold align-top">GĐ 2: Vận hành & Tối ưu</td>
+                                    <td class="whitespace-normal">1. Hệ thống Lương 3P v1.0 & Dải lương - <span class="text-sm italic text-gray-500">VD: Đảm bảo người làm tốt, năng lực cao sẽ nhận lương cao hơn.</span><br>2. Quy chế Lương & Thưởng v1.0<br>3. Khung Lộ trình Phát triển (Career Path) v1.0<br>4. Các chương trình đào tạo & coaching cho cấp quản lý<br>5. Báo cáo tinh chỉnh hệ thống sau triển khai</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold align-top">GĐ 2: Vận hành & Tối ưu</td>
+                                    <td class="whitespace-normal">1. Hệ thống Lương 3P v1.0 & Dải lương<br>2. Quy chế Lương & Thưởng v1.0<br>3. Khung Lộ trình Phát triển (Career Path) v1.0<br>4. Các chương trình đào tạo & coaching cho cấp quản lý<br>5. Báo cáo tinh chỉnh hệ thống sau triển khai</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold align-top">GĐ 3: Đo lường & Bền vững</td>
+                                    <td class="whitespace-normal">1. Báo cáo Gắn kết (eNPS) Trước - Sau<br>2. Báo cáo Phân tích Tỷ lệ Nghỉ việc<br>3. Báo cáo tổng kết ROI dự án<br>4. Kế hoạch Hành động Nhân sự cho Năm 2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Trong/Ngoài phạm vi -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <!-- Cột TRONG PHẠM VI -->
+                        <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                            <h3 class="flex items-center text-2xl font-bold text-[#009688] mb-4">
+                                <ion-icon name="checkmark-circle-outline" class="mr-3 text-3xl"></ion-icon>
+                                TRONG PHẠM VI (In-Scope)
+                            </h3>
+                            <ul class="space-y-3 text-base text-gray-700 list-disc list-inside">
+                                <li>Triển khai bất kỳ phần mềm nhân sự nào.<br><span class="text-sm italic text-gray-500 ml-4">VD: Chúng ta xây "Luật chơi" (quy trình PMS), công ty tự chọn "Sân chơi" (phần mềm A, B, C).</span></li>
+                                <li>Các hoạt động tính lương (payroll) hàng tháng.</li>
+                                <li>Tuyển dụng trực tiếp (Dịch vụ headhunt).<br><span class="text-sm italic text-gray-500 ml-4">VD: Chúng ta xây "Cần câu" (quy trình tuyển dụng), không phải "Con cá" (cung cấp ứng viên).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 4: Các Bên Liên Quan Chính (Key Stakeholders) -->
+            <div id="tab-4" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        4. Các Bên Liên Quan Chính (Key Stakeholders)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-indigo-100">
+                            <h3 class="text-xl font-bold text-[#1a237e] mb-2">Ban Lãnh đạo HOAN TT</h3>
+                            <p class="text-base text-gray-700"><strong>Vai trò:</strong> Nhà tài trợ, người ra quyết định cuối cùng, phê duyệt nguồn lực.<br><span class="text-sm italic text-gray-500">VD: Chị Hoàn (CEO) là người "bảo trợ" dự án, ra quyết định cuối cùng về Quy chế Lương 3P.</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-indigo-100">
+                            <h3 class="text-xl font-bold text-[#1a237e] mb-2">Build Talents (Giám đốc Dự án)</h3>
+                            <p class="text-base text-gray-700"><strong>Vai trò:</strong> Đơn vị tư vấn, chịu trách nhiệm thiết kế, hướng dẫn và giám sát triển khai dự án.<br><span class="text-sm italic text-gray-500">VD: Rosie Giang là người "dẫn dắt", cung cấp phương pháp luận (RACI, 3P) và công cụ.</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                            <h3 class="text-xl font-bold text-[#009688] mb-2">Cấp Quản lý (Trưởng các Phòng ban)</h3>
+                            <p class="text-base text-gray-700"><strong>Vai trò:</strong> Người thực thi chính, áp dụng hệ thống mới, cung cấp phản hồi, quản lý sự thay đổi tại bộ phận.<br><span class="text-sm italic text-gray-500">VD: TP. Sales, TP. MKT là người "thí điểm" PMS, RACI đầu tiên và cho phản hồi.</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                            <h3 class="text-xl font-bold text-[#009688] mb-2">Nhân viên HOAN TT</h3>
+                            <p class="text-base text-gray-700"><strong>Vai trò:</strong> Người dùng cuối, đối tượng thụ hưởng, tham gia vào các khảo sát và áp dụng quy trình mới.<br><span class="text-sm italic text-gray-500">VD: Là người "thụ hưởng" Sổ tay Văn hóa, tham gia khảo sát gắn kết eNPS.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Ràng Buộc & Giả Định (Constraints & Assumptions) -->
+            <div id="tab-5" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        5. Ràng Buộc & Giả Định (Constraints & Assumptions)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <!-- Ràng buộc -->
+                        <div class="bg-gray-100 p-6 rounded-lg border border-gray-300">
+                            <h3 class="flex items-center text-2xl font-bold text-gray-700 mb-4">
+                                <ion-icon name="lock-closed-outline" class="mr-3 text-3xl text-gray-600"></ion-icon>
+                                RÀNG BUỘC CHÍNH
+                            </h3>
+                            <ul class="space-y-3 text-base text-gray-700 list-disc list-inside">
+                                <li><strong>Thời gian:</strong> Cố định 12 tháng. GĐ 1 "Sprint" phải xong trong 4 tháng.<br><span class="text-sm italic text-gray-500 ml-4">Hệ quả: Nếu GĐ 1 chậm, toàn bộ hệ thống lương (GĐ 2) sẽ bị trễ hẹn.</span></li>
+                                <li><strong>Phạm vi:</strong> Cân bằng 60% "Xây Nền tảng" và 40% "Hỗ trợ gỡ rối".<br><span class="text-sm italic text-gray-500 ml-4">Hệ quả: Nếu sa đà vào "chữa cháy" (hơn 40%), dự án sẽ không thể "xây nền" và thất bại.</span></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Giả định -->
+                        <div class="bg-gray-100 p-6 rounded-lg border border-gray-300">
+                            <h3 class="flex items-center text-2xl font-bold text-gray-700 mb-4">
+                                <ion-icon name="bulb-outline" class="mr-3 text-3xl text-gray-600"></ion-icon>
+                                GIẢ ĐỊNH CHÍNH
+                            </h3>
+                            <ul class="space-y-3 text-base text-gray-700 list-disc list-inside">
+                                <li><strong>Sự Cam kết:</strong> Ban lãnh đạo cam kết tuyệt đối, ra quyết định kịp thời.<br><span class="text-sm italic text-gray-500 ml-4">Yêu cầu: BLĐ phải tham gia ít nhất 80% các workshop chiến lược.</span></li>
+                                <li><strong>Nguồn lực:</strong> HOAN TT cử ra đội dự án nội bộ và cung cấp dữ liệu minh bạch.<br><span class="text-sm italic text-gray-500 ml-4">Yêu cầu: Đội BDA nội bộ phải được "giảm tải" 20-30% công việc vận hành.</span></li>
+                                <li><strong>Sự Tham gia:</strong> Quản lý và nhân viên tham gia tích cực, nỗ lực áp dụng.</li>
+                                <li><strong>Môi trường:</strong> Kinh doanh không có biến động cực đoan (khủng hoảng...).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Các Mốc Tiến độ Chính (Key Milestones) -->
+            <div id="tab-6" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        6. Các Mốc Tiến độ Chính (Key Milestones)
+                    </h2>
+                    <div class="space-y-6">
+                        <!-- M1 -->
+                        <div class="flex items-start space-x-5 p-6 bg-white shadow-lg rounded-lg border border-gray-200">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-16 w-16 rounded-full bg-[#1a237e] text-white shadow-lg">
+                                    <span class="text-3xl font-bold">M1</span>
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#1a237e]">Kết thúc Tháng 4</h3>
+                                <p class="text-lg text-gray-700 mt-1">Ra mắt & ban hành "Hệ Điều Hành Doanh Nghiệp v1.0" (Toàn bộ nền tảng GĐ1).<br><span class="text-sm italic text-gray-500">Kết quả: Công ty có "Luật chơi" chung (Văn hóa, Sơ đồ, PMS). Mọi người biết rõ "phải làm gì".</span></p>
+                            </div>
+                        </div>
+                        <!-- M2 -->
+                        <div class="flex items-start space-x-5 p-6 bg-white shadow-lg rounded-lg border border-gray-200">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-16 w-16 rounded-full bg-[#009688] text-white shadow-lg">
+                                    <span class="text-3xl font-bold">M2</span>
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#009688]">Kết thúc Tháng 9</h3>
+                                <p class="text-lg text-gray-700 mt-1">Ban hành Hệ thống Lương 3P và Khung Lộ trình Phát triển v1.0.<br><span class="text-sm italic text-gray-500">Kết quả: Công ty có "Hệ thống phân phối" công bằng (Lương 3P). Mọi người biết rõ "làm tốt được gì".</span></p>
+                            </div>
+                        </div>
+                        <!-- M3 -->
+                        <div class="flex items-start space-x-5 p-6 bg-white shadow-lg rounded-lg border border-gray-200">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-16 w-16 rounded-full bg-[#FF9800] text-white shadow-lg">
+                                    <span class="text-3xl font-bold">M3</span>
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#FF9800]">Kết thúc Tháng 12</h3>
+                                <p class="text-lg text-gray-700 mt-1">Trình bày Báo cáo tổng kết ROI dự án & Kế hoạch Nhân sự Năm 2.<br><span class="text-sm italic text-gray-500">Kết quả: Chứng minh dự án hiệu quả (ROI) và công ty sẵn sàng "tự chạy" trong Năm 2.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 7: Các Rủi Ro Cấp Cao (High-Level Risks) -->
+            <div id="tab-7" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        7. Các Rủi Ro Cấp Cao (High-Level Risks)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                            <h4 class="text-xl font-bold text-red-700 mb-2">Rủi ro về Con người (Change Resistance)</h4>
+                            <p class="text-base text-gray-700">Sự ngại thay đổi hoặc chống đối ngầm từ cấp quản lý trung và nhân viên lâu năm.</p>
+                            <p class="text-base text-[#009688] font-semibold mt-2">Chiến lược: Xác định "Người hoài nghi" (từ Bản đồ Stakeholder), lắng nghe 1-1, và dùng "Nhà vô địch" để lan tỏa.</p>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                            <h4 class="text-xl font-bold text-red-700 mb-2">Rủi ro về Cam kết (Sponsorship)</h4>
+                            <p class="text-base text-gray-700">Ban lãnh đạo thiếu thời gian, "khoán" toàn bộ cho tư vấn.</p>
+                            <p class="text-base text-[#009688] font-semibold mt-2">Chiến lược: Điều lệ dự án này phải được CEO ký. Báo cáo tiến độ trực tiếp cho CEO hàng tháng.</p>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                            <h4 class="text-xl font-bold text-red-700 mb-2">Rủi ro về Nguồn lực (Resource)</h4>
+                            <p class="text-base text-gray-700">Đội dự án nội bộ của HOAN TT bị quá tải với công việc vận hành, không đủ thời gian.</p>
+                            <p class="text-base text-[#009688] font-semibold mt-2">Chiến lược: Ma trận BDA phải được CEO duyệt, công nhận BDA được ưu tiên thời gian cho dự án.</p>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                            <h4 class="text-xl font-bold text-red-700 mb-2">Rủi ro về Phạm vi (Scope Creep)</h4>
+                            <p class="text-base text-gray-700">Các vấn đề "nóng" phát sinh liên tục, kéo dự án đi xa khỏi mục tiêu "Xây Nền tảng".</p>
+                            <p class="text-base text-[#009688] font-semibold mt-2">Chiến lược: Tuân thủ tỷ lệ 40/60. Các vấn "nóng" không thuộc 5 quy trình lõi RACI sẽ được ghi lại và xử lý sau.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 8: Phê duyệt (Approval) -->
+            <div id="tab-8" class="tab-content">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                    <h2 class="text-3xl font-semibold text-[#1a237e] mb-6 border-b-2 border-[#FF9800] pb-3">
+                        8. Phê duyệt (Approval)
+                    </h2>
+                    <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                        Tài liệu này xác nhận sự tồn tại, các mục tiêu và phạm vi của dự án. Chữ ký dưới đây đại diện cho sự cam kết và đồng thuận của các bên liên quan chính để tiến hành dự án.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                        <div class="text-center">
+                            <h4 class="text-xl font-semibold text-gray-800">Đại diện Nhà tài trợ</h4>
+                            <p class="text-base text-gray-600 mb-16">(Đại diện Ban Lãnh đạo HOAN TT)</p>
+                            <div class="border-t border-gray-400 pt-2">
+                                <p class="text-base font-medium">Tên: _________________</p>
+                                <p class="text-base font-medium mt-4">Chữ ký: ______________</p>
+                                <p class="text-base font-medium mt-4">Ngày: ________________</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xl font-semibold text-gray-800">Giám đốc Dự án</h4>
+                            <p class="text-base text-gray-600 mb-16">Rosie Đào Hạnh Giang</p>
+                            <div class="border-t border-gray-400 pt-2">
+                                <p class="text-base font-medium">Tên: _________________</p>
+                                <p class="text-base font-medium mt-4">Chữ ký: ______________</p>
+                                <p class="text-base font-medium mt-4">Ngày: ________________</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a237e] text-white text-center p-6 mt-12 shadow-inner">
+        <p class="font-light tracking-widest uppercase">Rosie Đào Hạnh Giang <span class="text-[#FF9800] font-semibold">CEO Build Talents</span></p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Lấy data-tab attribute
+                    const tabId = tab.getAttribute('data-tab');
+
+                    // Xóa active khỏi tất cả tabs và content
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Thêm active cho tab và content được click
+                    tab.classList.add('active');
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
